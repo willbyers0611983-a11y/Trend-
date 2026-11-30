@@ -1,0 +1,822 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendy Collections | Men's & Women's Fashion in Coimbatore</title>
+<meta name="description" content="Trendy Collections - a premium men's and women's clothing boutique in Coimbatore. Explore new arrivals, ethnic wear, and exclusive offers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME ============ */
+:root{
+  --black:#111111;
+  --ink:#1c1c1c;
+  --white:#ffffff;
+  --cream:#faf7f2;
+  --beige:#e8dccb;
+  --sand:#cdb99b;
+  --muted:#6f6659;
+  --line:#e3d8c6;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+  --radius:14px;
+  --ease:all .3s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.2}
+.container{width:min(1200px,92%);margin:0 auto}
+section{padding:80px 0}
+.section-head{text-align:center;margin-bottom:44px}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.section-head p{color:var(--muted);max-width:560px;margin:12px auto 0}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:40px;font-weight:500;font-size:.92rem;letter-spacing:.03em;transition:var(--ease);border:1px solid transparent;text-align:center}
+.btn-dark{background:var(--black);color:var(--white)}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-light{border-color:var(--white);color:var(--white);background:transparent}
+.btn-light:hover{background:var(--white);color:var(--black)}
+.btn-outline{border-color:var(--black);color:var(--black);background:transparent}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+.btn-whatsapp{background:#25d366;color:#fff}
+.btn-whatsapp:hover{background:#1ebe5a;transform:translateY(-2px)}
+.btn-small{padding:9px 16px;font-size:.82rem}
+.btn-block{width:100%}
+
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(17,17,17,.94);backdrop-filter:blur(8px);color:var(--white);transition:var(--ease)}
+header.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Playfair Display',serif;font-size:1.35rem;letter-spacing:.05em;white-space:nowrap}
+.logo span{color:var(--sand)}
+.nav-menu{position:fixed;top:72px;left:0;width:100%;background:var(--black);padding:20px 0;transform:translateY(-120%);transition:transform .4s ease;z-index:-1}
+.nav-menu.open{transform:translateY(0)}
+.nav-links{display:flex;flex-direction:column;list-style:none;gap:4px}
+.nav-links a{display:block;padding:12px 6%;font-size:.95rem;opacity:.9;border-left:2px solid transparent;transition:var(--ease)}
+.nav-links a:hover,.nav-links a.active{border-left-color:var(--sand);color:var(--sand);opacity:1}
+.nav-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{position:relative;color:var(--white);font-size:1.1rem;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:var(--ease)}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.icon-btn.liked{color:#e0a4a4}
+.badge{position:absolute;top:0;right:-2px;background:var(--sand);color:var(--black);font-size:.62rem;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.menu-toggle{width:40px;height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--white);transition:var(--ease)}
+.menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--white);padding:120px 0 80px;background:linear-gradient(135deg,#2a241d,#111) center/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;transform:scale(1.05);animation:slowZoom 20s ease-in-out infinite alternate}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.75))}
+.hero-content{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 20px}
+.hero .eyebrow{color:var(--sand)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);margin-bottom:18px}
+.hero p{font-size:clamp(1rem,2vw,1.15rem);opacity:.9;margin-bottom:34px}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@keyframes slowZoom{from{transform:scale(1.05)}to{transform:scale(1.15)}}
+
+/* ============ COLLECTIONS ============ */
+.collections-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.collection-card{position:relative;height:440px;border-radius:var(--radius);overflow:hidden;color:var(--white);display:flex;align-items:flex-end;background:var(--black);box-shadow:var(--shadow)}
+.collection-card .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s ease}
+.collection-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.05) 60%)}
+.collection-card:hover .img{transform:scale(1.06)}
+.collection-info{position:relative;z-index:2;padding:30px;width:100%}
+.collection-info h3{font-size:2rem;margin-bottom:6px}
+.collection-info p{opacity:.85;margin-bottom:18px;font-size:.95rem}
+.collection-card.men .img{background-image:url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80')}
+.collection-card.women .img{background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80')}
+
+/* ============ SHOP / FILTERS ============ */
+.filter-bar{display:flex;flex-direction:column;gap:18px;margin-bottom:34px}
+.segmented{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:40px;padding:4px;align-self:center;flex-wrap:wrap;justify-content:center}
+.segmented button{padding:9px 20px;border-radius:40px;font-size:.88rem;transition:var(--ease);color:var(--muted)}
+.segmented button.active{background:var(--black);color:var(--white)}
+.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;justify-content:center;flex-wrap:wrap;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:8px 18px;border:1px solid var(--line);border-radius:40px;background:var(--white);font-size:.85rem;white-space:nowrap;transition:var(--ease)}
+.chip:hover{border-color:var(--black)}
+.chip.active{background:var(--sand);border-color:var(--sand);color:var(--black);font-weight:500}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.toolbar select{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--white);outline:none}
+
+/* ============ PRODUCTS ============ */
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.product-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--ease);display:flex;flex-direction:column;animation:fadeUp .5s ease both}
+.product-card:hover{transform:translateY(-6px)}
+.product-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--beige)}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.product-card:hover .product-media img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:var(--black);color:var(--white);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px}
+.tag.offer{background:var(--sand);color:var(--black);left:auto;right:12px}
+.wish-btn{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:1rem;transition:var(--ease)}
+.wish-btn:hover{transform:scale(1.1)}
+.wish-btn.active{color:#c0392b}
+.product-info{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.product-cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.product-name{font-family:'Playfair Display',serif;font-size:1.05rem;margin:4px 0 8px;line-height:1.3}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.price strong{font-size:1.05rem}
+.price s{color:#9a9188;font-size:.85rem}
+.price em{font-style:normal;color:#2e7d32;font-size:.78rem;font-weight:500}
+.add-btn{margin-top:auto;width:100%;padding:11px;background:var(--black);color:var(--white);border-radius:8px;font-size:.88rem;transition:var(--ease)}
+.add-btn:hover{background:#333}
+.add-btn.added{background:#2e7d32}
+.empty-state{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+.new-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ============ OFFERS ============ */
+.offers{background:var(--beige)}
+.offers-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.offer-card{background:var(--white);border-radius:var(--radius);padding:34px 28px;text-align:center;box-shadow:var(--shadow);border:1px dashed var(--sand);position:relative}
+.offer-card .big{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--black);line-height:1}
+.offer-card h3{font-size:1.25rem;margin:10px 0 6px}
+.offer-card p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.code{display:inline-block;letter-spacing:.15em;font-weight:600;background:var(--cream);padding:8px 16px;border-radius:6px;margin-bottom:16px;font-size:.9rem}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.about-img{height:420px;border-radius:var(--radius);background:url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=80') center/cover;box-shadow:var(--shadow)}
+.about-text h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:16px}
+.about-text p{color:var(--muted);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;text-align:center}
+.stats div{background:var(--white);border-radius:12px;padding:16px 8px;box-shadow:var(--shadow)}
+.stats strong{display:block;font-family:'Playfair Display',serif;font-size:1.6rem}
+.stats span{font-size:.78rem;color:var(--muted)}
+
+/* ============ CONTACT ============ */
+.contact{background:var(--black);color:var(--white)}
+.contact .section-head p,.contact .eyebrow{color:#bfb3a1}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:30px}
+.contact-info{display:flex;flex-direction:column;gap:18px}
+.info-item{display:flex;gap:14px;align-items:flex-start}
+.info-item i{width:42px;height:42px;border-radius:50%;background:rgba(205,185,155,.15);color:var(--sand);display:grid;place-items:center;flex-shrink:0}
+.info-item h4{font-size:.95rem;margin-bottom:2px}
+.info-item p{color:#bfb3a1;font-size:.9rem}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.form-card{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:30px 24px}
+.form-card h3{margin-bottom:16px;font-size:1.4rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;font-weight:500;margin-bottom:6px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--cream);outline:none;transition:var(--ease)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--black);background:var(--white)}
+.field textarea{min-height:100px;resize:vertical}
+.form-msg{margin-top:12px;font-size:.9rem;min-height:1.2em}
+.form-msg.error{color:#c0392b}
+.form-msg.success{color:#2e7d32}
+.map-card{margin-top:30px;background:var(--beige);color:var(--black);border-radius:var(--radius);padding:24px;text-align:center}
+.map-card p{color:var(--muted);margin-bottom:14px;font-size:.92rem}
+
+/* ============ FOOTER ============ */
+footer{background:#0b0b0b;color:#bfb3a1;padding:60px 0 24px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:30px;margin-bottom:36px}
+footer h4{color:var(--white);font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer ul a{font-size:.9rem;transition:var(--ease)}
+footer ul a:hover{color:var(--sand);padding-left:4px}
+footer p{font-size:.9rem}
+.newsletter{display:flex;gap:8px;margin-top:10px}
+.newsletter input{flex:1;min-width:0;padding:11px 14px;border-radius:40px;border:1px solid #333;background:#161616;color:var(--white);outline:none}
+.newsletter button{padding:11px 18px;border-radius:40px;background:var(--sand);color:var(--black);font-weight:500;font-size:.86rem;white-space:nowrap}
+.footer-bottom{border-top:1px solid #222;padding-top:20px;text-align:center;font-size:.82rem}
+
+/* ============ FLOATING & MISC ============ */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 6px 18px rgba(37,211,102,.45);transition:var(--ease)}
+.wa-float:hover{transform:scale(1.08)}
+.to-top{position:fixed;left:18px;bottom:18px;z-index:90;width:44px;height:44px;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:var(--ease)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--black);color:var(--white);padding:12px 22px;border-radius:40px;font-size:.88rem;opacity:0;pointer-events:none;transition:var(--ease);z-index:200;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media (min-width:640px){
+  .collections-grid{grid-template-columns:1fr 1fr}
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+  .new-grid{grid-template-columns:repeat(4,1fr)}
+  .offers-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:900px){
+  .menu-toggle{display:none}
+  .nav-menu{position:static;transform:none;background:none;padding:0;z-index:auto;width:auto}
+  .nav-links{flex-direction:row;gap:26px}
+  .nav-links a{padding:4px 0;border:none;font-size:.9rem}
+  .nav-links a:hover,.nav-links a.active{border:none;color:var(--sand)}
+  .product-grid{grid-template-columns:repeat(4,1fr)}
+  .about-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1.1fr;align-items:start}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr 1.6fr}
+}
+@media (min-width:1100px){
+  section{padding:100px 0}
+}
+@media (max-width:639px){
+  .hero-buttons .btn{width:100%}
+  .product-name{font-size:.98rem}
+  .collection-card{height:380px}
+  .toast{white-space:normal;width:86%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <nav class="container nav">
+    <a href="#home" class="logo">Trendy<span>Collections</span></a>
+    <div class="nav-menu" id="navMenu">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#collections" class="nav-link">Collections</a></li>
+        <li><a href="#shop" class="nav-link" data-gender="men">Men</a></li>
+        <li><a href="#shop" class="nav-link" data-gender="women">Women</a></li>
+        <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+        <li><a href="#offers" class="nav-link">Offers</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="wishlistBtn" title="Wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge" id="wishCount" hidden>0</span></button>
+      <button class="icon-btn" id="bagBtn" title="Shopping bag" aria-label="Shopping bag"><i class="fa-solid fa-bag-shopping"></i><span class="badge" id="bagCount" hidden>0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" style="padding:0">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Coimbatore's Style Destination</span>
+    <h1>Dress Boldly. Live Trendy.</h1>
+    <p>Discover curated men's and women's fashion, from everyday essentials to festive ethnic wear, crafted for the modern Coimbatore wardrobe.</p>
+    <div class="hero-buttons">
+      <a href="#shop" class="btn btn-light" data-gender="all">Shop the Collection</a>
+      <a href="#new-arrivals" class="btn btn-dark">Explore New Arrivals</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section id="collections">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Collections</span>
+      <h2>Made for Every Story</h2>
+      <p>Two worlds of style, one boutique. Pick your collection and start exploring.</p>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card men reveal">
+        <div class="img"></div>
+        <div class="collection-info">
+          <h3>Men's Collection</h3>
+          <p>Tailored blazers, linen shirts, chinos and modern ethnic wear.</p>
+          <a href="#shop" class="btn btn-light btn-small" data-gender="men">Shop Men</a>
+        </div>
+      </div>
+      <div class="collection-card women reveal">
+        <div class="img"></div>
+        <div class="collection-info">
+          <h3>Women's Collection</h3>
+          <p>Floral dresses, co-ord sets, sarees and effortless everyday staples.</p>
+          <a href="#shop" class="btn btn-light btn-small" data-gender="women">Shop Women</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section id="shop" style="background:var(--white)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Shop Online</span>
+      <h2>Browse Our Edit</h2>
+      <p>Filter by gender or category, sort by price, and add your favourites to the bag.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <div class="segmented" id="genderFilter">
+        <button class="active" data-value="all">All</button>
+        <button data-value="men">Men</button>
+        <button data-value="women">Women</button>
+      </div>
+      <div class="chips" id="categoryFilter">
+        <button class="chip active" data-value="all">All Styles</button>
+        <button class="chip" data-value="Tops">Tops</button>
+        <button class="chip" data-value="Bottoms">Bottoms</button>
+        <button class="chip" data-value="Dresses & Sets">Dresses & Sets</button>
+        <button class="chip" data-value="Outerwear">Outerwear</button>
+        <button class="chip" data-value="Ethnic Wear">Ethnic Wear</button>
+      </div>
+      <div class="toolbar">
+        <span id="resultCount">Showing 0 products</span>
+        <label>Sort by:
+          <select id="sortSelect">
+            <option value="default">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ============ NEW ARRIVALS ============ -->
+<section id="new-arrivals">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Just Landed</span>
+      <h2>New Arrivals</h2>
+      <p>Fresh drops from our latest seasonal edit.</p>
+    </div>
+    <div class="new-grid" id="newGrid"></div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="#shop" class="btn btn-outline" data-gender="all">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFERS ============ -->
+<section id="offers" class="offers">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Exclusive Offers</span>
+      <h2>Offers Made for You</h2>
+      <p>Tap a code to copy it, then mention it at checkout or on WhatsApp.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card reveal">
+        <div class="big">20% OFF</div>
+        <h3>First Visit Welcome</h3>
+        <p>Enjoy 20% off on your first in-store or online purchase above ₹2,000.</p>
+        <div class="code">WELCOME20</div><br>
+        <button class="btn btn-dark btn-small copy-code" data-code="WELCOME20">Copy Code</button>
+      </div>
+      <div class="offer-card reveal">
+        <div class="big">BUY 2 GET 1</div>
+        <h3>Festive Ethnic Wear</h3>
+        <p>Buy any two ethnic wear pieces and take the third one free. Limited period offer.</p>
+        <div class="code">FESTIVE3</div><br>
+        <button class="btn btn-dark btn-small copy-code" data-code="FESTIVE3">Copy Code</button>
+      </div>
+      <div class="offer-card reveal">
+        <div class="big">₹500 OFF</div>
+        <h3>Weekend Style Pass</h3>
+        <p>Flat ₹500 off on orders of ₹3,999 or more, valid Saturday and Sunday.</p>
+        <div class="code">WEEKEND500</div><br>
+        <button class="btn btn-dark btn-small copy-code" data-code="WEEKEND500">Copy Code</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal"></div>
+    <div class="about-text reveal">
+      <span class="eyebrow">About Us</span>
+      <h2>Our Story</h2>
+      <p>Trendy Collections began as a small boutique in Coimbatore with one simple belief: great style should feel personal, affordable and effortless. Since then, we have grown into a go-to destination for men and women who love fashion that balances comfort and confidence.</p>
+      <p>Every piece in our store is carefully selected for fabric quality, fit and finish. Our stylists are happy to help you build complete looks for work, weddings, festivals and weekends.</p>
+      <div class="stats">
+        <div><strong>5,000+</strong><span>Happy Customers</span></div>
+        <div><strong>300+</strong><span>Curated Styles</span></div>
+        <div><strong>4.8★</strong><span>Average Rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>We'd Love to Hear From You</h2>
+      <p>Visit the store, call us, or send an enquiry. Our team usually replies within the hour.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <h4>Store Address</h4>
+            <p>Shop No. 12, Placeholder Street, RS Puram, Coimbatore, Tamil Nadu 641002</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 99999 99999 (placeholder)</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <h4>Email</h4>
+            <p>hello@trendycollections.example</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <h4>Store Hours</h4>
+            <p>Mon – Sat: 10:00 AM – 9:30 PM<br>Sunday: 11:00 AM – 9:00 PM</p>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/trendycollections_placeholder" target="_blank" rel="noopener" class="btn btn-light btn-small"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <button class="btn btn-whatsapp btn-small" id="waContactBtn"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="form-card" id="contactForm" novalidate>
+          <h3>Send an Enquiry</h3>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required>
+          </div>
+          <div class="field">
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest">
+              <option>Men's Collection</option>
+              <option>Women's Collection</option>
+              <option>New Arrivals</option>
+              <option>Ethnic / Festive Wear</option>
+              <option>Store Visit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you are looking for"></textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp btn-block"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+          <div class="form-msg" id="formMsg"></div>
+        </form>
+        <div class="map-card">
+          <p>Find us on the map and plan your visit to RS Puram.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Trendy+Collections+Coimbatore" target="_blank" rel="noopener" class="btn btn-dark btn-small"><i class="fa-solid fa-map"></i> Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:var(--white);margin-bottom:12px">Trendy<span>Collections</span></div>
+        <p>Premium men's and women's fashion in the heart of Coimbatore. Style that speaks for you.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#new-arrivals">New Arrivals</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#contact">Store Locator</a></li>
+          <li><a href="#contact">Size Guide</a></li>
+          <li><a href="#contact">Returns & Exchanges</a></li>
+          <li><a href="#contact">Shipping Info</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p>Get early access to drops and exclusive offers.</p>
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" id="newsEmail" placeholder="Your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Trendy Collections, Coimbatore. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/919999999999?text=Hello%20Trendy%20Collections!" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" aria-label="WhatsApp enquiry"><i class="fa-brands fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
+<script>
+/* ============ CONFIG ============ */
+const WHATSAPP_NUMBER = '919999999999'; // PLACEHOLDER: replace with real number (country code + number, no +)
+
+/* ============ SAMPLE DATA ============ */
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=80`;
+const products = [
+  { id:1,  name:'Linen Oxford Shirt',        gender:'men',   category:'Tops',           price:2499, mrp:3499, isNew:false, img:IMG('photo-1596755094514-f87e34085b2c') },
+  { id:2,  name:'Slim Fit Chino Trousers',   gender:'men',   category:'Bottoms',        price:2199, mrp:2999, isNew:true,  img:IMG('photo-1473966968600-fa801b869a1a') },
+  { id:3,  name:'Charcoal Structured Blazer',gender:'men',   category:'Outerwear',      price:6999, mrp:8999, isNew:true,  img:IMG('photo-1507679799987-c73779587ccf') },
+  { id:4,  name:'Classic Cotton Polo',       gender:'men',   category:'Tops',           price:1299, mrp:1799, isNew:false, img:IMG('photo-1521572163474-6864f9cf17ab') },
+  { id:5,  name:'Premium Bomber Jacket',     gender:'men',   category:'Outerwear',      price:4499, mrp:5999, isNew:true,  img:IMG('photo-1551028719-00167b16eac5') },
+  { id:6,  name:'Silk-Blend Festive Kurta',  gender:'men',   category:'Ethnic Wear',    price:3299, mrp:4299, isNew:false, img:IMG('photo-1622445275463-afa2ab738c34') },
+  { id:7,  name:'Floral Midi Dress',         gender:'women', category:'Dresses & Sets', price:3499, mrp:4499, isNew:true,  img:IMG('photo-1572804013309-59a88b7e92f1') },
+  { id:8,  name:'Linen Co-ord Set',          gender:'women', category:'Dresses & Sets', price:4299, mrp:5499, isNew:true,  img:IMG('photo-1485968579580-b6d095142e6e') },
+  { id:9,  name:'High-Waist Pleated Pants',  gender:'women', category:'Bottoms',        price:2699, mrp:3399, isNew:false, img:IMG('photo-1594633312681-425c7b97ccd1') },
+  { id:10, name:'Cotton Silk Saree',         gender:'women', category:'Ethnic Wear',    price:7999, mrp:9999, isNew:false, img:IMG('photo-1610030469983-98e550d6193c') },
+  { id:11, name:'Cropped Denim Jacket',      gender:'women', category:'Outerwear',      price:3199, mrp:3999, isNew:true,  img:IMG('photo-1576995853123-5a10305d93c0') },
+  { id:12, name:'Embroidered Kurta Set',     gender:'women', category:'Ethnic Wear',    price:3899, mrp:4999, isNew:false, img:IMG('photo-1583391733956-6c78276477e2') }
+];
+
+/* ============ STATE ============ */
+const state = { gender:'all', category:'all', sort:'default', bag:0, wishlist:new Set() };
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+
+/* ============ TOAST ============ */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============ IMAGE FALLBACK (if a photo fails to load) ============ */
+const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='100%' height='100%' fill='#e8dccb'/><text x='50%' y='50%' font-family='serif' font-size='30' fill='#111' text-anchor='middle'>Trendy Collections</text></svg>"
+);
+document.addEventListener('error', e => {
+  if (e.target.tagName === 'IMG' && !e.target.dataset.fallback) {
+    e.target.dataset.fallback = '1';
+    e.target.src = FALLBACK_IMG;
+  }
+}, true);
+
+/* ============ PRODUCT RENDERING ============ */
+function productCard(p, i = 0){
+  const off = Math.round((1 - p.price / p.mrp) * 100);
+  const wished = state.wishlist.has(p.id);
+  return `
+    <article class="product-card" style="animation-delay:${i * 0.05}s">
+      <div class="product-media">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.isNew ? '<span class="tag">New</span>' : ''}
+        <span class="tag offer">${off}% off</span>
+        <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${p.id}" aria-label="Add to wishlist">
+          <i class="${wished ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+        </button>
+      </div>
+      <div class="product-info">
+        <span class="product-cat">${p.gender === 'men' ? "Men's" : "Women's"} · ${p.category}</span>
+        <h3 class="product-name">${p.name}</h3>
+        <div class="price"><strong>${fmt(p.price)}</strong><s>${fmt(p.mrp)}</s><em>Save ${off}%</em></div>
+        <button class="add-btn" data-add="${p.id}"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+      </div>
+    </article>`;
+}
+
+function getFiltered(){
+  let list = products.filter(p =>
+    (state.gender === 'all' || p.gender === state.gender) &&
+    (state.category === 'all' || p.category === state.category)
+  );
+  if (state.sort === 'low')  list.sort((a,b) => a.price - b.price);
+  if (state.sort === 'high') list.sort((a,b) => b.price - a.price);
+  if (state.sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderProducts(){
+  const list = getFiltered();
+  $('#productGrid').innerHTML = list.length
+    ? list.map(productCard).join('')
+    : '<div class="empty-state">No products match these filters. Try another category.</div>';
+  $('#resultCount').textContent = `Showing ${list.length} product${list.length !== 1 ? 's' : ''}`;
+}
+
+function renderNew(){
+  $('#newGrid').innerHTML = products.filter(p => p.isNew).slice(0, 4).map(productCard).join('');
+}
+
+/* ============ FILTERS ============ */
+function setGender(g){
+  state.gender = g;
+  $$('#genderFilter button').forEach(b => b.classList.toggle('active', b.dataset.value === g));
+  renderProducts();
+}
+$('#genderFilter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setGender(b.dataset.value);
+});
+$('#categoryFilter').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  state.category = b.dataset.value;
+  $$('.chip').forEach(c => c.classList.toggle('active', c === b));
+  renderProducts();
+});
+$('#sortSelect').addEventListener('change', e => {
+  state.sort = e.target.value;
+  renderProducts();
+});
+
+/* Any link/button with data-gender jumps to the shop with that filter applied */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-gender]');
+  if (el && el.closest('section, .hero')) {
+    setGender(el.dataset.gender);
+  }
+});
+
+/* ============ PRODUCT ACTIONS (event delegation) ============ */
+document.addEventListener('click', e => {
+  const addBtn = e.target.closest('[data-add]');
+  if (addBtn) {
+    const p = products.find(x => x.id == addBtn.dataset.add);
+    state.bag++;
+    updateBadges();
+    addBtn.classList.add('added');
+    addBtn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+    setTimeout(() => {
+      addBtn.classList.remove('added');
+      addBtn.innerHTML = '<i class="fa-solid fa-bag-shopping"></i> Add to Bag';
+    }, 1400);
+    toast(`${p.name} added to bag`);
+    return;
+  }
+  const wishBtn = e.target.closest('[data-wish]');
+  if (wishBtn) {
+    const id = Number(wishBtn.dataset.wish);
+    const p = products.find(x => x.id === id);
+    if (state.wishlist.has(id)) {
+      state.wishlist.delete(id);
+      toast(`Removed ${p.name} from wishlist`);
+    } else {
+      state.wishlist.add(id);
+      toast(`Saved ${p.name} to wishlist`);
+    }
+    updateBadges();
+    renderProducts();
+    renderNew();
+  }
+});
+
+function updateBadges(){
+  const bag = $('#bagCount'), wish = $('#wishCount');
+  bag.hidden = state.bag === 0;  bag.textContent = state.bag;
+  wish.hidden = state.wishlist.size === 0; wish.textContent = state.wishlist.size;
+  $('#wishlistBtn').classList.toggle('liked', state.wishlist.size > 0);
+}
+$('#bagBtn').addEventListener('click', () => {
+  toast(state.bag ? `You have ${state.bag} item(s) in your bag` : 'Your bag is empty. Add something you love!');
+});
+$('#wishlistBtn').addEventListener('click', () => {
+  const n = state.wishlist.size;
+  toast(n ? `${n} item(s) in your wishlist` : 'Tap the heart on any product to save it');
+});
+
+/* ============ OFFERS: COPY CODE ============ */
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(_) {}
+  ta.remove();
+}
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('.copy-code');
+  if (!btn) return;
+  const code = btn.dataset.code;
+  try { await navigator.clipboard.writeText(code); } catch(_) { fallbackCopy(code); }
+  const original = btn.textContent;
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = original, 1500);
+  toast(`Code ${code} copied`);
+});
+
+/* ============ NAVIGATION ============ */
+const menuToggle = $('#menuToggle');
+const navMenu = $('#navMenu');
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  navMenu.classList.toggle('open');
+});
+$$('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  menuToggle.classList.remove('active');
+  navMenu.classList.remove('open');
+  if (a.dataset.gender) setGender(a.dataset.gender);
+}));
+
+// Header shadow, back-to-top, and active link highlight
+const header = $('#header');
+const toTop = $('#toTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  toTop.classList.toggle('show', window.scrollY > 500);
+}, { passive:true });
+toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      $$('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin:'-45% 0px -50% 0px' });
+['home','collections','shop','new-arrivals','offers','about','contact'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) sectionObserver.observe(el);
+});
+
+/* ============ SCROLL REVEAL ============ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('visible'); revealObserver.unobserve(en.target); }
+  });
+}, { threshold:0.12 });
+$$('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============ CONTACT / WHATSAPP ============ */
+function openWhatsApp(text){
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}
+$('#waContactBtn').addEventListener('click', () => {
+  openWhatsApp('Hello Trendy Collections! I would like to know more about your collections.');
+});
+
+const contactForm = $('#contactForm');
+const formMsg = $('#formMsg');
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#name').value.trim();
+  const phone = $('#phone').value.trim();
+  const interest = $('#interest').value;
+  const message = $('#message').value.trim();
+
+  if (name.length < 2) {
+    formMsg.className = 'form-msg error';
+    formMsg.textContent = 'Please enter your full name.';
+    return;
+  }
+  if (!/^[0-9+\s-]{10,15}$/.test(phone)) {
+    formMsg.className = 'form-msg error';
+    formMsg.textContent = 'Please enter a valid phone number.';
+    return;
+  }
+
+  const text = `Hello Trendy Collections! My name is ${name} (${phone}). I'm interested in: ${interest}.` +
+               (message ? ` Message: ${message}` : '');
+  openWhatsApp(text);
+  formMsg.className = 'form-msg success';
+  formMsg.textContent = 'Thank you! We have opened WhatsApp with your enquiry.';
+  contactForm.reset();
+});
+
+$('#newsletterForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('#newsEmail').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Please enter a valid email'); return; }
+  toast('Subscribed! Exclusive offers are on their way.');
+  e.target.reset();
+});
+
+/* ============ INIT ============ */
+$('#year').textContent = new Date().getFullYear();
+renderProducts();
+renderNew();
+updateBadges();
+</script>
+</body>
+</html>
+```
